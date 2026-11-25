@@ -1,0 +1,9 @@
+{
+  "name": "calorie-pet-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+  "kv_namespaces": [{ "binding": "USAGE", "id": "eded99045d3e4c19b5c872a3d54baec2" }],
+  // AI requests per device per day (meal photos + pet lines). Change and redeploy anytime.
+  "vars": { "DAILY_LIMIT": "60" }
+}
