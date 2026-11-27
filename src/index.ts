@@ -17,6 +17,9 @@ const MAX_BODY_BYTES = 4 * 1024 * 1024; // one 1300 px photo is ~0.5–1.5 MB as
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
+    if (req.method === "GET" && url.pathname === "/privacy") {
+      return new Response(PRIVACY_HTML, { headers: { "content-type": "text/html; charset=utf-8" } });
+    }
     if (req.method !== "POST" || url.pathname !== "/v1/chat") return error("Not found", 404);
 
     // Only our app (shared token), and every request names its device for the quota.
@@ -55,3 +58,53 @@ export default {
 function error(message: string, status: number): Response {
   return new Response(JSON.stringify({ error: { message } }), { status, headers: { "content-type": "application/json" } });
 }
+
+// The app's privacy policy (linked from the paywall and App Store Connect). A constant string,
+// so serving it costs next to no CPU.
+const PRIVACY_HTML = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calorie Pet – Privacy Policy</title>
+<style>body{font:17px/1.55 -apple-system,system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;color:#222}h1{font-size:28px}h2{font-size:20px;margin-top:28px}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#8cf}}</style>
+</head><body>
+<h1>Calorie Pet – Privacy Policy</h1>
+<p><em>Effective 27 November 2026</em></p>
+<p>Calorie Pet is made by Nazar Kovalchuk. This policy explains what the app does with your data. In short: almost everything stays on your iPhone. There are no accounts, no ads and no tracking.</p>
+
+<h2>Data that stays on your iPhone</h2>
+<p>Your profile and body stats, meal log, history, quests and pet are stored only on your device (and in your device backups). We have no server copy of them.</p>
+
+<h2>Apple Health</h2>
+<p>If you allow it, Calorie Pet reads steps, sleep, heart rate, resting heart rate, active energy, weight, height, date of birth and biological sex from Apple Health. It uses them on your device for your pet, quests, trends and calorie goal. Health data is never sent to us, to the AI service or to anyone else, and is never used for advertising. Calorie Pet does not write to Apple Health. You can turn access off anytime in the Health app or in Settings.</p>
+
+<h2>AI meal analysis (Calorie Pet Pro)</h2>
+<p>Only after you agree in the app, Calorie Pet sends the following to the AI service so it can estimate what is in your meal:</p>
+<ul>
+<li>meal photos you take or choose,</li>
+<li>food names and notes you type for a re-check,</li>
+<li>for AI pet reactions: your pet's name and mood, and the food name and calories of the meal you logged.</li>
+</ul>
+<p>These requests go through the Calorie Pet API (hosted on Cloudflare) to <a href="https://www.deepseek.com">DeepSeek</a>, which runs the AI model and may process the data outside your country, including in China. We do not store your photos or texts. DeepSeek handles the request under its own <a href="https://platform.deepseek.com/downloads/DeepSeek%20Open%20Platform%20Privacy%20Policy.html">privacy policy</a>.</p>
+<p>Each request carries a random ID created when you install the app. It is used only to count your daily AI requests and is kept for at most 48 hours. It is not linked to your name, Apple ID or any other identity. Cloudflare may keep short-lived technical logs (such as IP address and request time) for security and reliability.</p>
+<p>You can use Calorie Pet without the AI: manual logging and your pet work without sending anything.</p>
+
+<h2>Barcode and food search</h2>
+<p>When you scan a barcode or search for a product, the barcode or search text is sent to <a href="https://world.openfoodfacts.org/privacy">Open Food Facts</a> to look up nutrition data.</p>
+
+<h2>Purchases</h2>
+<p>Subscriptions are handled by Apple. We never see your payment details. Manage or cancel them in Settings › Apple ID › Subscriptions.</p>
+
+<h2>Camera and Photos</h2>
+<p>The camera is used only to photograph meals. Photos access is used only to save share cards you choose to save.</p>
+
+<h2>Deleting your data</h2>
+<p>Use Profile › Reset all data, or delete the app. Because we keep no account or server copy, that removes everything we could hold, apart from the daily counter, which expires within 48 hours.</p>
+
+<h2>Children</h2>
+<p>Calorie Pet is not directed at children under 13, and we do not knowingly collect their data.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be posted here with a new effective date.</p>
+
+<h2>Contact</h2>
+<p>Questions or requests: <a href="mailto:nazar05548@gmail.com">nazar05548@gmail.com</a></p>
+</body></html>`;
