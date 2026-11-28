@@ -17,8 +17,9 @@ const MAX_BODY_BYTES = 4 * 1024 * 1024; // one 1300 px photo is ~0.5–1.5 MB as
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
-    if (req.method === "GET" && url.pathname === "/privacy") {
-      return new Response(PRIVACY_HTML, { headers: { "content-type": "text/html; charset=utf-8" } });
+    if (req.method === "GET" && (url.pathname === "/privacy" || url.pathname === "/support")) {
+      const page = url.pathname === "/privacy" ? PRIVACY_HTML : SUPPORT_HTML;
+      return new Response(page, { headers: { "content-type": "text/html; charset=utf-8" } });
     }
     if (req.method !== "POST" || url.pathname !== "/v1/chat") return error("Not found", 404);
 
@@ -107,4 +108,27 @@ const PRIVACY_HTML = `<!doctype html>
 
 <h2>Contact</h2>
 <p>Questions or requests: <a href="mailto:nazar05548@gmail.com">nazar05548@gmail.com</a></p>
+</body></html>`;
+
+// Support page for App Store Connect's required Support URL.
+const SUPPORT_HTML = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calorie Pet – Support</title>
+<style>body{font:17px/1.55 -apple-system,system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;color:#222}h1{font-size:28px}h2{font-size:20px;margin-top:28px}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#8cf}}</style>
+</head><body>
+<h1>Calorie Pet – Support</h1>
+<p>Questions, bugs or ideas? Email <a href="mailto:nazar05548@gmail.com">nazar05548@gmail.com</a> and we'll get back to you, usually within two days.</p>
+
+<h2>Subscriptions</h2>
+<p><b>Cancel or change your plan:</b> Settings › your name › Subscriptions › Calorie Pet Pro, or in the app: Profile › Manage subscription. Cancel at least 24 hours before renewal to avoid being charged.</p>
+<p><b>Restore Pro on a new iPhone:</b> Profile › Restore purchases, signed in with the same Apple ID.</p>
+<p><b>Refunds</b> are handled by Apple: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+
+<h2>Common questions</h2>
+<p><b>How accurate are the calories?</b> Photo analysis gives an estimate. You can correct any item, tell the AI what's different and re-check, or log food manually. Calorie Pet gives estimates only, not medical advice.</p>
+<p><b>Apple Health isn't updating.</b> Open the Health app › Sharing › Apps › Calorie Pet and turn on the data types you want.</p>
+<p><b>"You've reached today's AI limit."</b> There's a daily limit on AI requests to keep the service fast for everyone. It resets the next day; manual logging always works.</p>
+<p><b>Delete my data:</b> Profile › Reset all data, or delete the app. Everything is stored on your iPhone.</p>
+
+<p><a href="/privacy">Privacy Policy</a></p>
 </body></html>`;
