@@ -68,7 +68,7 @@ const PRIVACY_HTML = `<!doctype html>
 <style>body{font:17px/1.55 -apple-system,system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;color:#222}h1{font-size:28px}h2{font-size:20px;margin-top:28px}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#8cf}}</style>
 </head><body>
 <h1>Calorie Pet – Privacy Policy</h1>
-<p><em>Effective 27 November 2026</em></p>
+<p><em>Effective 8 December 2026</em></p>
 <p>Calorie Pet is made by Nazar Kovalchuk. This policy explains what the app does with your data. In short: almost everything stays on your iPhone. There are no accounts, no ads and no tracking.</p>
 
 <h2>Data that stays on your iPhone</h2>
@@ -80,7 +80,7 @@ const PRIVACY_HTML = `<!doctype html>
 <h2>AI meal analysis (Calorie Pet Pro)</h2>
 <p>Only after you agree in the app, Calorie Pet sends the following to the AI service so it can estimate what is in your meal:</p>
 <ul>
-<li>meal photos you take or choose,</li>
+<li>meal photos you take or choose, and any printed text on them (read on your iPhone, for example from a food label),</li>
 <li>food names and notes you type for a re-check,</li>
 <li>for AI pet reactions: your pet's name and mood, and the food name and calories of the meal you logged.</li>
 </ul>
@@ -88,8 +88,8 @@ const PRIVACY_HTML = `<!doctype html>
 <p>Each request carries a random ID created when you install the app. It is used only to count your daily AI requests and is kept for at most 48 hours. It is not linked to your name, Apple ID or any other identity. Cloudflare may keep short-lived technical logs (such as IP address and request time) for security and reliability.</p>
 <p>You can use Calorie Pet without the AI: manual logging and your pet work without sending anything.</p>
 
-<h2>Barcode and food search</h2>
-<p>When you scan a barcode or search for a product, the barcode or search text is sent to <a href="https://world.openfoodfacts.org/privacy">Open Food Facts</a> to look up nutrition data.</p>
+<h2>Food search</h2>
+<p>When you search for a food in manual entry, the search text is sent to <a href="https://world.openfoodfacts.org/privacy">Open Food Facts</a> to look up nutrition data.</p>
 
 <h2>Purchases</h2>
 <p>Subscriptions are handled by Apple. We never see your payment details. Manage or cancel them in Settings › Apple ID › Subscriptions.</p>
