@@ -68,7 +68,7 @@ const PRIVACY_HTML = `<!doctype html>
 <style>body{font:17px/1.55 -apple-system,system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;color:#222}h1{font-size:28px}h2{font-size:20px;margin-top:28px}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a{color:#8cf}}</style>
 </head><body>
 <h1>Calorie Pet – Privacy Policy</h1>
-<p><em>Effective 8 December 2026</em></p>
+<p><em>Effective 25 December 2026</em></p>
 <p>Calorie Pet is made by Nazar Kovalchuk. This policy explains what the app does with your data. In short: almost everything stays on your iPhone. There are no accounts, no ads and no tracking.</p>
 
 <h2>Data that stays on your iPhone</h2>
@@ -93,12 +93,13 @@ const PRIVACY_HTML = `<!doctype html>
 
 <h2>Purchases</h2>
 <p>Subscriptions are handled by Apple. We never see your payment details. Manage or cancel them in Settings › Apple ID › Subscriptions.</p>
+<p>To keep track of subscriptions, Calorie Pet uses <a href="https://www.revenuecat.com">RevenueCat</a>. When you start a trial or subscribe, RevenueCat receives the purchase details from Apple and the app (plan, price, country, dates, renewals, cancellations and refunds), linked to a random ID created by the app, not to your name, email or Apple ID. If you installed the app from an Apple Search Ads ad, Apple's attribution service may tell RevenueCat which campaign it was. We use this only to confirm your subscription and to understand how many people subscribe; it is never used for advertising tracking or sold. RevenueCat handles it under its own <a href="https://www.revenuecat.com/privacy">privacy policy</a>.</p>
 
 <h2>Camera and Photos</h2>
 <p>The camera is used only to photograph meals. Photos access is used only to save share cards you choose to save.</p>
 
 <h2>Deleting your data</h2>
-<p>Use Profile › Reset all data, or delete the app. Because we keep no account or server copy, that removes everything we could hold, apart from the daily counter, which expires within 48 hours.</p>
+<p>Use Profile › Reset all data, or delete the app. Because we keep no account or server copy, that removes everything on your device, and the daily counter expires within 48 hours. Subscription records kept by RevenueCat and Apple aren't removed this way; to have the RevenueCat record deleted, email us and we'll delete it.</p>
 
 <h2>Children</h2>
 <p>Calorie Pet is not directed at children under 13, and we do not knowingly collect their data.</p>
